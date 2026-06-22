@@ -26,9 +26,7 @@ def get_highest_scorer(subject):
         if subject in thisdict[name]:
             bmarks=thisdict[name][subject]
             if bmarks > amarks:
-                marks=amarks
                 amarks=bmarks
-                bmarks=marks
                 highscorer=name
     return highscorer,amarks
              
@@ -39,9 +37,7 @@ def get_top_student():
     for name in thisdict:
         bavg=get_average(name)
         if bavg > aavg:
-            tavg=aavg
             aavg=bavg
-            bavg=tavg
             highscorer=name
     return highscorer,aavg
 
@@ -57,7 +53,9 @@ def class_average(subject):
     
     if count>0:
         class_avg=sum/count
-    return class_avg
+        return class_avg
+    else:
+        return "Error"
 
 def assign_grade(marks):
     if marks>=90:
